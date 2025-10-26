@@ -1,0 +1,231 @@
+/*
+CSS Styling for "Steel" One-Page Website
+--------------------------------------
+This file contains all custom styles, including CSS variables, component overrides,
+responsive adjustments, and custom utility classes.
+*/
+
+/* --------------------
+   CSS Custom Properties (Variables)
+   -------------------- */
+:root {
+    --accent: #4f46e5; /* Tailwind's Indigo 600 - keeping the original accent color */
+    --accent-dark: #4338ca;
+    --text-color: #333;
+    --background-light: #f8f9fa; /* Bootstrap light */
+    --font-stack: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --transition-speed: 0.3s;
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: var(--font-stack);
+    color: var(--text-color);
+    scroll-behavior: smooth;
+}
+
+/* Custom Container Width (Matches Bootstrap's) */
+.custom-container {
+    padding-right: var(--bs-gutter-x, 0.75rem);
+    padding-left: var(--bs-gutter-x, 0.75rem);
+    margin-right: auto;
+    margin-left: auto;
+    /* Max width settings identical to Bootstrap's standard .container */
+    max-width: 1320px;
+}
+
+/* --------------------
+   1. Preloader
+   -------------------- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--background-light);
+    z-index: 9999;
+    transition: opacity var(--transition-speed) ease-out;
+}
+
+#preloader.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Preloader Spinner Customization */
+#preloader .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    color: var(--accent) !important;
+    border-width: 0.3em;
+}
+
+/* --------------------
+   2. Navigation
+   -------------------- */
+.navbar {
+    background-color: #fff; /* White background */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: background-color var(--transition-speed);
+}
+
+.navbar-brand {
+    color: var(--accent) !important;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-color) !important;
+    transition: color var(--transition-speed);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent) !important;
+}
+
+/* --------------------
+   3. Hero Header
+   -------------------- */
+.hero-section {
+    min-height: 100vh;
+    padding-top: 5rem; /* Space for fixed nav */
+    padding-bottom: 3rem;
+    /* Background Gradient */
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.9) 0%, rgba(49, 46, 129, 0.9) 100%), url('https://picsum.photos/1200/800?random=10') no-repeat center center;
+    background-size: cover;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+}
+
+/* Media query for larger screens */
+@media (min-width: 992px) {
+    .hero-section h1 {
+        font-size: 5rem;
+    }
+}
+
+/* --------------------
+   4. Pricing Table Customization
+   -------------------- */
+.pricing-card {
+    position: relative;
+    border: 1px solid #dee2e6; /* subtle border */
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.pricing-card.recommended {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(79, 70, 229, 0.2);
+}
+
+.pricing-card.recommended .btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.pricing-card.recommended .btn-primary:hover {
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+.price .display-4 {
+    color: var(--accent);
+}
+
+/* --------------------
+   5. Utility: Hover Effects & Buttons
+   -------------------- */
+.card-hover-effect {
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+.card-hover-effect:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow);
+}
+
+.custom-btn-shadow {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-btn-shadow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Set Bootstrap primary color to accent */
+.btn-primary,
+.bg-primary,
+.text-primary,
+.border-primary,
+.badge-primary {
+    --bs-primary: var(--accent);
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent-dark);
+    --bs-btn-hover-border-color: var(--accent-dark);
+    --bs-btn-active-bg: var(--accent-dark);
+    --bs-btn-active-border-color: var(--accent-dark);
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+/* --------------------
+   6. Back-to-Top Button
+   -------------------- */
+#backToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    z-index: 1000;
+    display: none; /* Controlled by scripts.js */
+    box-shadow: var(--card-shadow);
+}
+
+/* --------------------
+   7. Accessibility (Focus States)
+   -------------------- */
+:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.navbar-toggler:focus,
+.btn:focus,
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.25);
+    border-color: var(--accent);
+}
+
+/* --------------------
+   8. Footer & Social Icons
+   -------------------- */
+.footer a {
+    color: #adb5bd; /* light gray */
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+.social-icons a {
+    transition: color var(--transition-speed);
+}
